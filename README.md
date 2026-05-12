@@ -1,22 +1,32 @@
 # ArXiv Daily Paper Push
 
-ArXiv Daily Paper Push is a configurable daily paper discovery and report generation tool for research areas you care about. You can define major research areas, assign a preset group of ArXiv keywords to each area, and then define minor categories under those areas so that papers are organized into a taxonomy instead of arriving as a flat list.
+📚 **ArXiv Daily Paper Push** helps you automatically find, classify, summarize, and email daily ArXiv papers in the research areas you care about.
 
-For each run, the script searches ArXiv within a scheduled time window and collects all papers that match the configured keyword and category filters. It downloads candidate PDFs, extracts full-text content, and asks DeepSeek to screen, classify, summarize, and produce structured paper analysis. The highest-ranked papers, controlled by `REPORT_TOP_N`, receive detailed introductions in the final report, while the remaining filtered papers are kept with a one-sentence description and filtering reason.
+📚 **ArXiv Daily Paper Push** 可以自动检索你关注领域的 ArXiv 论文，对论文进行分类、总结、生成 PDF 报告，并通过邮件推送给你。
 
-The generated report is compiled into a PDF and can be delivered by email through SMTP. The project is designed for both local testing and server deployment, so you can place it on a remote machine and run it automatically with cron or another scheduler.
+## ✨ What It Does
 
-You can download this project and, with the help of coding assistants such as Codex or Claude Code, adjust the configuration files and taxonomy so the daily report better matches the research areas you care about.
+Instead of giving you a plain list of new papers, this project turns daily ArXiv updates into a structured research report:
 
-## Features
+- 🎯 **Choose your research areas**: define the major fields you care about, such as diffusion models, discrete diffusion, change point detection, or your own topics.
+- 🔎 **Preset keywords for each field**: configure ArXiv search keywords and category filters so each run focuses on relevant papers.
+- 🗂️ **Organize papers into subcategories**: set minor categories under each major field, then let the model classify papers into the right section.
+- 📄 **Read beyond the abstract**: download candidate PDFs, extract full text, and use DeepSeek to screen, classify, summarize, and analyze the paper content.
+- ⭐ **Prioritize what matters**: give detailed introductions for the top `REPORT_TOP_N` papers, while keeping filtered papers with a one-sentence summary and filtering reason.
+- 📬 **Send the report by email**: compile the report into a PDF and deliver it through SMTP.
+- ⏰ **Run automatically on a server**: deploy it on a remote machine and schedule daily runs with cron or another scheduler.
+
+You can download this project and, with the help of coding assistants such as **Codex** or **Claude Code**, adjust the configuration files and taxonomy so the daily report better matches the research areas you care about.
+
+## 🚀 Key Features
 
 - Configurable topic taxonomy with major areas, minor categories, and keyword filters.
 - Full-text PDF extraction for paper screening, classification, and structured summaries.
-- Ranked report generation with detailed entries for top papers and compact entries for filtered papers.
-- LaTeX/PDF output with optional SMTP email delivery.
+- Ranked PDF report generation with detailed entries for top papers and compact entries for filtered papers.
+- Optional SMTP email delivery.
 - Incremental state and scheduler-friendly behavior for unattended daily runs.
 
-## Requirements
+## 🧩 Requirements
 
 - Python 3.10 or newer.
 - A DeepSeek API key.
@@ -29,7 +39,7 @@ Install Python dependencies:
 pip install -r requirements.txt
 ```
 
-## Configuration
+## ⚙️ Configuration
 
 Copy the example environment file and fill in your own credentials:
 
@@ -70,7 +80,7 @@ Important settings:
 - `STATE_FILE`: incremental run state file.
 - `INITIAL_START_DATE`: start time used when `STATE_FILE` does not exist.
 
-## Usage
+## 🛠️ Usage
 
 Run a delayed full Beijing-time day. With the default `AUTO_DAY_LAG_DAYS=2`, a run on May 12 checks May 10:
 
@@ -103,7 +113,7 @@ Generated files are written to:
 - `pdf_cache/`: downloaded paper PDFs, unless deleted after the run.
 - `state/last_checked.txt`: incremental search state.
 
-## Scheduling
+## ⏰ Scheduling
 
 Linux/macOS cron example:
 
@@ -117,7 +127,7 @@ Windows Task Scheduler example:
 - Start in: `C:\path\to\arxiv_daily_paper_push`
 - Trigger: daily at the time you want the report to run.
 
-## Repository Hygiene
+## 🔐 Repository Hygiene
 
 Do not commit local secrets or generated artifacts. The included `.gitignore` excludes:
 
@@ -131,10 +141,10 @@ Before publishing, run a secret scan with your preferred tool, for example:
 gitleaks detect --source .
 ```
 
-## Notes
+## 📝 Notes
 
 The topic taxonomy and prompts are currently tailored to diffusion models, discrete diffusion, change point detection, and related machine learning areas. Adjust `ARXIV_QUERY`, `ARXIV_CATEGORY_QUERY`, and the category schema in `daily_paper.py` for other research areas.
 
-## Acknowledgements
+## 🙏 Acknowledgements
 
 This project is modified based on [NN0202/arxiv_daily_paper_push](https://github.com/NN0202/arxiv_daily_paper_push). Thanks to the original author for their contribution.
